@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ตรวจสอบเอกสาร</title>
+    <link rel="icon" href="smart-logo.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ปุ่มสามขีด -->
+<div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+
+<!-- เมนูเลื่อน -->
+<div class="menu-popup" id="menuPopup">
+    <span class="close-menu" onclick="toggleMenu()">&times;</span>
+    <ul>
+        <li><a href="parcels/index.html">พัสดุ</a></li>
+        <!-- เพิ่มลิงก์เมนูเพิ่มเติมได้ที่นี่ -->
+    </ul>
+</div>
+
+<h2>ค้นหาหมายเลขห้อง</h2>
+
+<!-- ฟอร์มค้นหา -->
+<form id="searchForm" action="allsmartfile.php" method="get">
+    <input type="text" id="room_number" name="room_number" placeholder="เช่น 221/0" required>
+    <button type="submit">ค้นหา</button>
+</form>
+
+<div id="result"></div>
+
+<!-- ฟอร์มแก้ไข -->
+<div id="editForm" style="display:none;">
+    <h3>แก้ไขข้อมูลห้อง</h3>
+    <form id="updateForm">
+        <input type="hidden" id="update_room_number" name="room_number">
+        <label for="room_name">ชื่อผู้อยู่:</label>
+        <input type="text" id="room_name" name="room_name" required>
+
+        <label for="status_room">สถานะห้อง:</label>
+        <select id="status_room" name="status_room" required>
+            <option value="ผู้อาศัย">ผู้อาศัย</option>
+            <option value="ผู้เช่า">ผู้เช่า</option>
+            <option value="ผู้ถือกรรมสิทธิ์">ผู้ถือกรรมสิทธิ์</option>
+        </select>
+
+        <button type="submit">อัพเดต</button>
+    </form>
+</div>
+
+<!-- ฟอร์มเพิ่มข้อมูล -->
+<div id="addInfoForm" style="display:none;">
+    <h3>เพิ่มข้อมูล</h3>
+    <form id="addForm" action="add_room_info.php" method="post">
+        <input type="hidden" id="add_room_number" name="room_number">
+        <div class="checkbox-container">
+            <div class="checkbox-column">
+                <label><input type="checkbox" name="claim_document" value="1"> ใบเคลม</label><br>
+                <label><input type="checkbox" name="id_card_copy" value="1"> สำเนาบัตรประชาชน</label><br>
+                <label><input type="checkbox" name="bank_book_copy" value="1"> หน้าสมุดบัญชี</label><br>
+            </div>
+            <div class="checkbox-column">
+                <label><input type="checkbox" name="land_title_deed" value="1"> โฉนด</label><br>
+                <label><input type="checkbox" name="damage_picture" value="1"> รูปภาพความเสียหาย</label><br>
+                <label><input type="checkbox" name="quotation" value="1"> ใบเสนอราคา</label><br>
+            </div>
+        </div>
+        <button type="submit">บันทึก</button>
+    </form>
+</div>
+
+<!-- ปุ่มดูข้อมูลทั้งหมด -->
+<form action="allsmartfile.php" method="get" target="_blank">
+    <input type="hidden" name="room_number" id="smartfile_room_number">
+    <button type="submit">ดูข้อมูลทั้งหมด</button>
+</form>
+
+<script>
+    function toggleMenu() {
+        const menuPopup = document.getElementById('menuPopup');
+        menuPopup.classList.toggle('show');
+    }
+
+    const roomInput = document.getElementById('room_number');
+    const hiddenInput = document.getElementById('smartfile_room_number');
+
+    roomInput.addEventListener('input', function () {
+        hiddenInput.value = this.value;
+    });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
